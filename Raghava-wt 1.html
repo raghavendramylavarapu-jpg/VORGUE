@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vorgue - Fashion Forward</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom CSS for animations, typography, and advanced styling */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f8f8;
+            color: #333;
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .nav-link-hover::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #c09a6d;
+            transition: width .3s;
+        }
+
+        .nav-link-hover:hover::after {
+            width: 100%;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .modal-overlay {
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-content {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            transform: translateY(-50px);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c09a6d;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a9845c;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header & Navigation -->
+    <header id="header" class="bg-white shadow-md fixed w-full top-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-3xl font-playfair font-bold text-gray-800">VORGUE</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-gray-600 hover:text-gray-900 nav-link-hover">Home</a>
+                <a href="#menu" class="text-gray-600 hover:text-gray-900 nav-link-hover">Menu</a>
+                <a href="#about" class="text-gray-600 hover:text-gray-900 nav-link-hover">About Us</a>
+                <a href="#contact" class="text-gray-600 hover:text-gray-900 nav-link-hover">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="admin-panel-btn" class="hidden bg-red-600 text-white font-bold text-sm px-3 py-2 rounded-md hover:bg-red-700">Admin Panel</button>
+                <div id="user-info" class="hidden items-center gap-2">
+                    <span id="user-name-display" class="font-semibold text-gray-700"></span>
+                    <button id="logout-btn" class="text-sm text-red-500 hover:underline">Logout</button>
+                </div>
+                <button id="auth-btn" class="text-gray-600 hover:text-gray-900">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                </button>
+                <button id="cart-btn" class="text-gray-600 hover:text-gray-900 relative">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </button>
+                <button id="mobile-menu-btn" class="md:hidden text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#home" class="block py-2 text-gray-600">Home</a>
+            <a href="#menu" class="block py-2 text-gray-600">Menu</a>
+            <a href="#about" class="block py-2 text-gray-600">About Us</a>
+            <a href="#contact" class="block py-2 text-gray-600">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="h-screen bg-cover bg-center flex items-center justify-center text-white" style="background-image: url('https://images.unsplash.com/photo-1509319117193-57bab727e09d?q=80&w=1887&auto=format&fit=crop');">
+            <div class="bg-black bg-opacity-50 p-10 rounded-lg text-center animate-fadeIn">
+                <h1 class="text-6xl md:text-8xl font-playfair font-bold">Style Redefined</h1>
+                <p class="mt-4 text-lg md:text-xl max-w-2xl">Discover curated collections of timeless pieces and modern essentials. Your story, your style.</p>
+                <a href="#menu" class="mt-8 inline-block bg-white text-gray-900 font-bold py-3 px-8 rounded-full hover:bg-gray-200 transition duration-300">Shop Now</a>
+            </div>
+        </section>
+
+        <!-- Menu/Products Section -->
+        <section id="menu" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-playfair font-bold text-center mb-4 animate-fadeInUp">Our Collections</h2>
+                <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto animate-fadeInUp" style="animation-delay: 0.2s;">Explore our hand-picked selections for men and women, designed to elevate your wardrobe with quality and sophistication.</p>
+                
+                <div id="product-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Products will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-20 bg-white">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 animate-fadeInUp">
+                    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1887&auto=format&fit=crop" alt="About Vorgue" class="rounded-lg shadow-xl w-full">
+                </div>
+                <div class="md:w-1/2 animate-fadeInUp" style="animation-delay: 0.2s;">
+                    <h2 class="text-4xl font-playfair font-bold mb-4">About Vorgue</h2>
+                    <p class="text-gray-600 mb-4">Vorgue was born from a passion for fashion that transcends trends. We believe in the power of personal style and the importance of quality craftsmanship. Our mission is to provide our customers with clothing that is not only beautiful but also versatile and enduring.</p>
+                    <p class="text-gray-600">From sourcing the finest materials to focusing on the perfect fit, every piece in our collection is a testament to our commitment to excellence. Join us in celebrating individuality and timeless elegance.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Section -->
+        <section id="contact" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-playfair font-bold text-center mb-12 animate-fadeInUp">Get In Touch</h2>
+                <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-lg flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/2 animate-fadeInUp">
+                        <h3 class="text-2xl font-bold mb-4">Send us a message</h3>
+                        <form id="contact-form">
+                            <div class="mb-4">
+                                <label for="name" class="block text-gray-700">Name</label>
+                                <input type="text" id="name" class="w-full p-2 border border-gray-300 rounded mt-1" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="block text-gray-700">Email</label>
+                                <input type="email" id="email" class="w-full p-2 border border-gray-300 rounded mt-1" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="message" class="block text-gray-700">Message</label>
+                                <textarea id="message" rows="4" class="w-full p-2 border border-gray-300 rounded mt-1" required></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-gray-800 text-white font-bold py-3 px-6 rounded hover:bg-gray-700 transition duration-300">Submit</button>
+                        </form>
+                    </div>
+                    <div class="md:w-1/2 animate-fadeInUp" style="animation-delay: 0.2s;">
+                        <h3 class="text-2xl font-bold mb-4">Contact Information</h3>
+                        <p class="text-gray-600 mb-2">123 Fashion Avenue, Mumbai, MH 400001</p>
+                        <p class="text-gray-600 mb-2">Email: contact@vorgue.com</p>
+                        <p class="text-gray-600 mb-4">Phone: (022) 1234-5678</p>
+                        <div class="w-full h-64 rounded-lg overflow-hidden">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1422937950143!2d-73.98731968484213!3d40.75889497932688!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1616161616161" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2024 Vorgue. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden modal-overlay">
+        <div class="modal-content bg-white rounded-lg shadow-xl w-full max-w-3xl max-h-full overflow-y-auto p-6 relative">
+            <button class="close-modal-btn absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+            <div id="product-modal-content" class="flex flex-col md:flex-row gap-8">
+                <!-- Content will be injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden modal-overlay">
+        <div class="modal-content bg-white rounded-lg shadow-xl w-full max-w-md p-8 relative">
+            <button class="close-modal-btn absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+            <!-- Tabs -->
+            <div class="mb-4 border-b border-gray-200">
+                <ul class="flex flex-wrap -mb-px text-sm font-medium text-center">
+                    <li class="mr-2">
+                        <a href="#" class="auth-tab inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300" data-tab="login">Login</a>
+                    </li>
+                    <li class="mr-2">
+                        <a href="#" class="auth-tab inline-block p-4 border-b-2 border-transparent rounded-t-lg hover:text-gray-600 hover:border-gray-300" data-tab="register">Register</a>
+                    </li>
+                </ul>
+            </div>
+            <!-- Tab Content -->
+            <div id="login-tab" class="auth-tab-content">
+                <h3 class="text-2xl font-bold mb-4">Login to your Account</h3>
+                <form id="login-form">
+                    <div class="mb-4">
+                        <label class="block text-gray-700">Email</label>
+                        <input type="email" name="email" class="w-full p-2 border border-gray-300 rounded mt-1" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700">Password</label>
+                        <input type="password" name="password" class="w-full p-2 border border-gray-300 rounded mt-1" required>
+                    </div>
+                    <button type="submit" class="w-full bg-gray-800 text-white font-bold py-2 px-4 rounded hover:bg-gray-700">Login</button>
+                </form>
+            </div>
+            <div id="register-tab" class="auth-tab-content hidden">
+                <h3 class="text-2xl font-bold mb-4">Create a New Account</h3>
+                <form id="register-form">
+                    <div class="mb-4">
+                        <label class="block text-gray-700">Full Name</label>
+                        <input type="text" name="name" class="w-full p-2 border border-gray-300 rounded mt-1" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700">Email</label>
+                        <input type="email" name="email" class="w-full p-2 border border-gray-300 rounded mt-1" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700">Password</label>
+                        <input type="password" name="password" class="w-full p-2 border border-gray-300 rounded mt-1" required>
+                    </div>
+                    <button type="submit" class="w-full bg-gray-800 text-white font-bold py-2 px-4 rounded hover:bg-gray-700">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden modal-overlay">
+        <div class="modal-content bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center p-4 md:p-6 border-b">
+                <h2 id="cart-modal-title" class="text-2xl font-bold">Your Cart</h2>
+                <button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+            </div>
+            <div id="cart-view" class="p-4 md:p-6 overflow-y-auto"><div id="cart-items" class="mb-4"></div></div>
+            <div id="address-view" class="p-4 md:p-6 overflow-y-auto hidden">
+                <h3 class="text-xl font-bold mb-4">Shipping Address</h3>
+                <form id="address-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="md:col-span-2"><label for="fullName" class="block text-sm font-medium text-gray-700">Full Name</label><input type="text" id="fullName" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required></div>
+                    <div class="md:col-span-2"><label for="address" class="block text-sm font-medium text-gray-700">Address</label><input type="text" id="address" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required></div>
+                    <div><label for="city" class="block text-sm font-medium text-gray-700">City</label><input type="text" id="city" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required></div>
+                    <div><label for="state" class="block text-sm font-medium text-gray-700">State / Province</label><input type="text" id="state" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required></div>
+                    <div><label for="zip" class="block text-sm font-medium text-gray-700">ZIP / Postal Code</label><input type="text" id="zip" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required></div>
+                    <div><label for="country" class="block text-sm font-medium text-gray-700">Country</label><input type="text" id="country" value="India" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required></div>
+                </form>
+            </div>
+            <div id="confirmation-view" class="p-6 text-center hidden flex-grow flex flex-col items-center justify-center">
+                <svg class="w-16 h-16 text-green-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <h3 class="text-2xl font-bold mb-2">Thank You!</h3><p class="text-gray-600">Your order has been placed successfully.</p>
+            </div>
+            <div id="cart-footer" class="border-t p-4 md:p-6 mt-auto bg-gray-50 rounded-b-lg"></div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="admin-modal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden modal-overlay">
+        <div class="modal-content bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center p-4 md:p-6 border-b">
+                <h2 class="text-2xl font-bold">Admin Dashboard</h2>
+                <button class="close-modal-btn text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <!-- Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-blue-100 p-6 rounded-lg text-center">
+                        <h3 class="text-lg font-semibold text-blue-800">Total Users</h3>
+                        <p id="admin-user-count" class="text-4xl font-bold text-blue-900">0</p>
+                    </div>
+                    <div class="bg-green-100 p-6 rounded-lg text-center">
+                        <h3 class="text-lg font-semibold text-green-800">Total Products</h3>
+                        <p id="admin-product-count" class="text-4xl font-bold text-green-900">0</p>
+                    </div>
+                </div>
+                <!-- Add Product Form -->
+                <div class="bg-gray-50 p-6 rounded-lg mb-8">
+                    <h3 class="text-xl font-bold mb-4">Add New Product</h3>
+                    <form id="add-product-form" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input type="text" name="name" placeholder="Product Name" class="p-2 border rounded" required>
+                        <input type="number" name="price" placeholder="Price (₹)" class="p-2 border rounded" required>
+                        <input type="text" name="category" placeholder="Category (Men/Women)" class="p-2 border rounded" required>
+                        <input type="text" name="imageUrl" placeholder="Image URL" class="p-2 border rounded col-span-1 md:col-span-3" required>
+                        <input type="text" name="sizes" placeholder="Sizes (S,M,L)" class="p-2 border rounded" required>
+                        <input type="text" name="colors" placeholder="Colors (Beige,Black)" class="p-2 border rounded" required>
+                        <button type="submit" class="md:col-span-1 bg-green-600 text-white font-bold py-2 px-4 rounded hover:bg-green-700">Add Product</button>
+                    </form>
+                </div>
+                <!-- Product Management List -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Manage Products</h3>
+                    <div id="admin-product-list" class="space-y-2">
+                        <!-- Admin product list will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-green-500 text-white py-2 px-4 rounded-lg shadow-lg opacity-0 transition-opacity duration-300">
+        Item added to cart!
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Data Store ---
+            let products = [
+                { id: 1, name: 'Classic Trench Coat', category: 'Women', price: 17999, imageUrl: 'file:///C:/Users/ragha/Videos/WT/Beige%20Trench%20Coat%20with%20Dark%20Shirt%20and%20Denim.jpeg', sizes: ['S', 'M', 'L', 'XL'], colors: ['Beige', 'Black', 'Navy'] },
+                { id: 2, name: 'Leather Biker Jacket', category: 'Men', price: 28000, imageUrl: 'https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?q=80&w=1887&auto=format&fit=crop', sizes: ['M', 'L', 'XL'], colors: ['Black', 'Brown'] },
+                { id: 3, name: 'Silk Floral Dress', category: 'Women', price: 14500, imageUrl: 'https://static3.azafashions.com/uploads/product_gallery/1716020940321_1.jpg', sizes: ['S', 'M', 'L'], colors: ['Red Floral', 'Blue Floral'] },
+                { id: 4, name: 'Slim-Fit Chinos', category: 'Men', price: 7500, imageUrl: 'https://m.media-amazon.com/images/I/51vAfy0gUWL._UY879_.jpg', sizes: ['30', '32', '34', '36'], colors: ['Khaki', 'Grey', 'Olive'] },
+                { id: 5, name: 'Cashmere Sweater', category: 'Women', price: 12000, imageUrl: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=1887&auto=format&fit=crop', sizes: ['S', 'M', 'L'], colors: ['Cream', 'Heather Grey', 'Charcoal'] },
+                { id: 6, name: 'Denim Trucker Jacket', category: 'Men', price: 9999, imageUrl: 'https://i5.walmartimages.com/seo/Levi-s-Men-s-Denim-Trucker-Jacket_c1494c92-3a99-4d42-9e1b-35c501520769_1.2c82c57eb5cce835cfc798498a840d5f.jpeg', sizes: ['M', 'L', 'XL'], colors: ['Light Wash', 'Dark Wash'] },
+                { id: 7, name: 'Linen Blend Blouse', category: 'Women', price: 6000, imageUrl: 'https://media.landmarkshops.in/cdn-cgi/image/h=735,w=508,q=85,fit=cover/max-new/1000015359310-Brown-TAN-1000015359310_02-2100.jpg', sizes: ['S', 'M', 'L'], colors: ['White', 'Sky Blue'] },
+                { id: 8, name: 'Oxford Button-Down', category: 'Men', price: 6999, imageUrl: 'https://turnbullandasser.co.uk/cdn/shop/files/ebc9b521-5fae-4f7e-8454-25f7c3e02200_2714087c-7fd1-4793-a000-5fed107ed66a_1000x.jpg?v=1754398777', sizes: ['S', 'M', 'L', 'XL'], colors: ['White', 'Blue Stripe', 'Pink'] },
+            ];
+            let users = [];
+            let cart = [];
+            let loggedInUser = null;
+
+            // --- DOM Elements ---
+            const productList = document.getElementById('product-list');
+            const toast = document.getElementById('toast');
+            
+            // Modals
+            const cartModal = document.getElementById('cart-modal');
+            const authModal = document.getElementById('auth-modal');
+            const productModal = document.getElementById('product-modal');
+            const adminModal = document.getElementById('admin-modal');
+            const closeModalBtns = document.querySelectorAll('.close-modal-btn');
+
+            // Header buttons
+            const cartBtn = document.getElementById('cart-btn');
+            const authBtn = document.getElementById('auth-btn');
+            const adminPanelBtn = document.getElementById('admin-panel-btn');
+            const logoutBtn = document.getElementById('logout-btn');
+            const userInfo = document.getElementById('user-info');
+            const userNameDisplay = document.getElementById('user-name-display');
+
+            // Forms
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const addressForm = document.getElementById('address-form');
+            const addProductForm = document.getElementById('add-product-form');
+
+            // --- Render Functions ---
+            function renderProducts() {
+                productList.innerHTML = products.map((product, index) => `
+                    <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden cursor-pointer transform transition duration-300 hover:-translate-y-2 animate-fadeInUp" style="animation-delay: ${index * 100}ms;" data-id="${product.id}">
+                        <div class="overflow-hidden h-96"><img src="${product.imageUrl}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x800/f8f8f8/ccc?text=Image+Not+Found';"></div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg">${product.name}</h3>
+                            <p class="text-gray-500 text-sm">${product.category}</p>
+                            <p class="font-bold text-xl mt-2 text-gray-800">₹${product.price.toLocaleString('en-IN')}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function renderProductModal(productId) {
+                const product = products.find(p => p.id === productId);
+                if (!product) return;
+                const content = document.getElementById('product-modal-content');
+                content.innerHTML = `
+                    <div class="md:w-1/2"><img src="${product.imageUrl}" alt="${product.name}" class="w-full h-auto rounded-lg shadow-md"></div>
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl font-playfair font-bold mb-2">${product.name}</h2>
+                        <p class="text-2xl font-bold text-gray-800 mb-4">₹${product.price.toLocaleString('en-IN')}</p>
+                        <p class="text-gray-600 mb-6">A timeless piece that combines classic design with modern sensibilities. Made from premium materials for ultimate comfort and durability.</p>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Size</label>
+                            <select id="size-select" class="w-full p-2 border border-gray-300 rounded">${product.sizes.map(size => `<option value="${size}">${size}</option>`).join('')}</select>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Color</label>
+                            <select id="color-select" class="w-full p-2 border border-gray-300 rounded">${product.colors.map(color => `<option value="${color}">${color}</option>`).join('')}</select>
+                        </div>
+                        <button class="add-to-cart-btn w-full bg-gray-800 text-white font-bold py-3 px-6 rounded hover:bg-gray-700 transition duration-300" data-id="${product.id}">Add to Cart</button>
+                    </div>`;
+                openModal(productModal);
+                content.querySelector('.add-to-cart-btn').addEventListener('click', (e) => {
+                    addToCart(parseInt(e.currentTarget.dataset.id), {
+                        size: document.getElementById('size-select').value,
+                        color: document.getElementById('color-select').value
+                    });
+                    closeModal(productModal);
+                });
+            }
+
+            function renderCart() {
+                const cartItemsContainer = document.getElementById('cart-items');
+                document.getElementById('cart-count').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p class="text-gray-500 text-center py-8">Your cart is empty.</p>';
+                } else {
+                    cartItemsContainer.innerHTML = cart.map(item => {
+                        const product = products.find(p => p.id === item.id);
+                        return `<div class="flex items-center justify-between py-3 border-b" data-id="${item.cartItemId}">
+                            <div class="flex items-center gap-4">
+                                <img src="${product.imageUrl}" alt="${product.name}" class="w-16 h-16 object-cover rounded">
+                                <div>
+                                    <p class="font-bold">${product.name}</p>
+                                    <p class="text-sm text-gray-500">Size: ${item.options.size}, Color: ${item.options.color}</p>
+                                    <p class="text-sm font-semibold">₹${product.price.toLocaleString('en-IN')}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="font-semibold">Qty: ${item.quantity}</span>
+                                <button class="remove-from-cart-btn text-red-500 hover:text-red-700 font-bold text-xl">&times;</button>
+                            </div>
+                        </div>`;
+                    }).join('');
+                }
+                updateCartFooter();
+            }
+            
+            function updateCartFooter() {
+                const total = cart.reduce((sum, item) => sum + products.find(p => p.id === item.id).price * item.quantity, 0);
+                const cartFooter = document.getElementById('cart-footer');
+                if (!document.getElementById('address-view').classList.contains('hidden')) {
+                    cartFooter.innerHTML = `<div class="flex justify-between">
+                        <button id="back-to-cart-btn" class="bg-gray-200 text-gray-800 font-bold py-3 px-4 rounded hover:bg-gray-300">Back to Cart</button>
+                        <button id="place-order-btn" type="submit" form="address-form" class="bg-gray-800 text-white font-bold py-3 px-4 rounded hover:bg-gray-700">Place Order</button>
+                    </div>`;
+                } else {
+                    cartFooter.innerHTML = `<div class="flex justify-between items-center font-bold text-lg mb-4">
+                        <span>Total</span><span>₹${total.toLocaleString('en-IN')}</span>
+                    </div>
+                    <button id="checkout-btn" class="w-full bg-gray-800 text-white font-bold py-3 px-4 rounded hover:bg-gray-700 disabled:bg-gray-400">Proceed to Checkout</button>`;
+                    document.getElementById('checkout-btn').disabled = cart.length === 0;
+                }
+            }
+            
+            function renderAdminDashboard() {
+                document.getElementById('admin-user-count').textContent = users.length;
+                document.getElementById('admin-product-count').textContent = products.length;
+                const adminProductList = document.getElementById('admin-product-list');
+                adminProductList.innerHTML = products.map(p => `
+                    <div class="flex items-center justify-between bg-gray-100 p-3 rounded">
+                        <div>
+                            <p class="font-bold">${p.name}</p>
+                            <p class="text-sm text-gray-600">ID: ${p.id} | Price: ₹${p.price.toLocaleString('en-IN')}</p>
+                        </div>
+                        <button class="remove-product-btn bg-red-500 text-white px-3 py-1 rounded text-sm hover:bg-red-600" data-id="${p.id}">Remove</button>
+                    </div>
+                `).join('');
+            }
+
+            // --- Auth & User Functions ---
+            function handleLogin(email, password) {
+                if (email === 'admin@vorgue.com' && password === 'admin123') {
+                    loggedInUser = { name: 'Admin', email: 'admin@vorgue.com', isAdmin: true };
+                } else {
+                    loggedInUser = users.find(u => u.email === email && u.password === password);
+                }
+                if (loggedInUser) {
+                    updateUserUI();
+                    closeModal(authModal);
+                    showToast(`Welcome, ${loggedInUser.name}!`);
+                } else {
+                    showToast('Invalid credentials. Please try again.');
+                }
+            }
+
+            function handleLogout() {
+                loggedInUser = null;
+                updateUserUI();
+                showToast('You have been logged out.');
+            }
+
+            function updateUserUI() {
+                if (loggedInUser) {
+                    authBtn.classList.add('hidden');
+                    userInfo.classList.remove('hidden');
+                    userNameDisplay.textContent = loggedInUser.name;
+                    adminPanelBtn.classList.toggle('hidden', !loggedInUser.isAdmin);
+                } else {
+                    authBtn.classList.remove('hidden');
+                    userInfo.classList.add('hidden');
+                    adminPanelBtn.classList.add('hidden');
+                }
+            }
+
+            // --- Modal & UI Functions ---
+            function openModal(modal) { modal.classList.remove('hidden'); setTimeout(() => modal.classList.add('active'), 10); }
+            function closeModal(modal) { modal.classList.remove('active'); setTimeout(() => { modal.classList.add('hidden'); if (modal === cartModal) { setTimeout(() => switchCartView('cart'), 200); } }, 300); }
+            function showToast(message) { toast.textContent = message; toast.classList.remove('opacity-0'); setTimeout(() => toast.classList.add('opacity-0'), 3000); }
+            function switchCartView(view) {
+                const views = { cart: 'cart-view', address: 'address-view', confirmation: 'confirmation-view' };
+                const titles = { cart: 'Your Cart', address: 'Checkout', confirmation: 'Order Confirmed' };
+                Object.values(views).forEach(v => document.getElementById(v).classList.add('hidden'));
+                document.getElementById('cart-footer').classList.toggle('hidden', view === 'confirmation');
+                document.getElementById(views[view]).classList.remove('hidden');
+                document.getElementById('cart-modal-title').textContent = titles[view];
+                updateCartFooter();
+            }
+
+            // --- Cart & Product Logic ---
+            function addToCart(productId, options) {
+                const product = products.find(p => p.id === productId);
+                if (!product) return;
+                const cartItemId = `${productId}-${options.size}-${options.color}`;
+                const existingItem = cart.find(item => item.cartItemId === cartItemId);
+                if (existingItem) { existingItem.quantity++; } else { cart.push({ id: productId, cartItemId, quantity: 1, options }); }
+                showToast(`${product.name} added to cart!`);
+                renderCart();
+            }
+            function removeFromCart(cartItemId) { cart = cart.filter(item => item.cartItemId !== cartItemId); renderCart(); }
+            
+            // --- Event Listeners ---
+            cartBtn.addEventListener('click', () => { renderCart(); openModal(cartModal); });
+            authBtn.addEventListener('click', () => { openModal(authModal); document.querySelector('.auth-tab[data-tab="login"]').click(); });
+            adminPanelBtn.addEventListener('click', () => { renderAdminDashboard(); openModal(adminModal); });
+            logoutBtn.addEventListener('click', handleLogout);
+            
+            closeModalBtns.forEach(btn => btn.addEventListener('click', () => closeModal(btn.closest('.modal'))));
+            document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(modal); }));
+            
+            productList.addEventListener('click', (e) => { const card = e.target.closest('.product-card'); if (card) renderProductModal(parseInt(card.dataset.id)); });
+            document.getElementById('cart-items').addEventListener('click', (e) => { if (e.target.classList.contains('remove-from-cart-btn')) removeFromCart(e.target.closest('[data-id]').dataset.id); });
+            document.getElementById('cart-footer').addEventListener('click', (e) => { if (e.target.id === 'checkout-btn') switchCartView('address'); if (e.target.id === 'back-to-cart-btn') switchCartView('cart'); });
+            
+            loginForm.addEventListener('submit', (e) => { e.preventDefault(); handleLogin(e.target.email.value, e.target.password.value); });
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const { name, email, password } = e.target.elements;
+                if (users.some(u => u.email === email.value)) { showToast('User with this email already exists.'); return; }
+                users.push({ name: name.value, email: email.value, password: password.value });
+                showToast('Registration successful! Please log in.');
+                document.querySelector('.auth-tab[data-tab="login"]').click();
+                e.target.reset();
+            });
+            addressForm.addEventListener('submit', (e) => { e.preventDefault(); switchCartView('confirmation'); cart = []; renderCart(); setTimeout(() => closeModal(cartModal), 4000); });
+            
+            // Admin Panel Listeners
+            addProductForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const { name, price, category, imageUrl, sizes, colors } = e.target.elements;
+                const newProduct = {
+                    id: products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1,
+                    name: name.value,
+                    price: parseFloat(price.value),
+                    category: category.value,
+                    imageUrl: imageUrl.value,
+                    sizes: sizes.value.split(',').map(s => s.trim()),
+                    colors: colors.value.split(',').map(c => c.trim()),
+                };
+                products.push(newProduct);
+                renderProducts();
+                renderAdminDashboard();
+                showToast('Product added successfully!');
+                e.target.reset();
+            });
+
+            document.getElementById('admin-product-list').addEventListener('click', (e) => {
+                if (e.target.classList.contains('remove-product-btn')) {
+                    const productId = parseInt(e.target.dataset.id);
+                    products = products.filter(p => p.id !== productId);
+                    renderProducts();
+                    renderAdminDashboard();
+                    showToast('Product removed successfully!');
+                }
+            });
+
+            // Auth Modal Tabs
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('border-gray-800', 'text-gray-800'));
+                    tab.classList.add('border-gray-800', 'text-gray-800');
+                    document.querySelectorAll('.auth-tab-content').forEach(c => c.classList.add('hidden'));
+                    document.getElementById(`${tab.dataset.tab}-tab`).classList.remove('hidden');
+                });
+            });
+            
+            // --- Initial Render ---
+            renderProducts();
+            renderCart();
+        });
+    </script>
+</body>
+</html>
